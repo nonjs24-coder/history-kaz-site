@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дәстүр және Мәдениет</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+  --gold:#C8982A;
+  --gold-light:#E8BA50;
+  --gold-pale:#F5D98A;
+  --crimson:#8B1A1A;
+  --deep:#050302;
+  --surface:#0C0906;
+  --card:#110D08;
+  --card2:#160F09;
+  --text:#EDE0C4;
+  --muted:#9A8060;
+  --border:rgba(200,152,42,0.25);
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+  font-family:'Cormorant Garamond',serif;
+  background:var(--deep);
+  color:var(--text);
+  cursor:none;
+  overflow-x:hidden;
+}
+
+/* CURSOR */
+.cursor{position:fixed;width:10px;height:10px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.1s;}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1px solid var(--gold-light);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.18s ease;opacity:0.5;}
+
+/* ORNAMENT LINES */
+.ornament-h{display:flex;align-items:center;gap:12px;margin:10px 0;}
+.ornament-h::before,.ornament-h::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.ornament-h span{color:var(--gold);font-size:18px;}
+
+/* GEOMETRIC BACKGROUND PATTERN */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:
+    repeating-linear-gradient(60deg,transparent,transparent 40px,rgba(200,152,42,0.015) 40px,rgba(200,152,42,0.015) 41px),
+    repeating-linear-gradient(-60deg,transparent,transparent 40px,rgba(200,152,42,0.015) 40px,rgba(200,152,42,0.015) 41px);
+  pointer-events:none;z-index:0;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;width:100%;
+  background:rgba(5,3,2,0.95);
+  border-bottom:1px solid var(--border);
+  z-index:100;
+  backdrop-filter:blur(10px);
+}
+.nav-inner{
+  max-width:1200px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;height:64px;
+}
+.nav-logo{
+  font-family:'Cinzel Decorative',serif;
+  font-size:13px;color:var(--gold);
+  letter-spacing:0.15em;
+}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{
+  font-family:'Cormorant Garamond',serif;
+  font-size:15px;color:var(--muted);
+  text-decoration:none;letter-spacing:0.1em;
+  transition:color 0.3s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;
+  width:0;height:1px;background:var(--gold);
+  transition:width 0.3s;
+}
+.nav-links a:hover{color:var(--gold-pale);}
+.nav-links a:hover::after{width:100%;}
+.theme-btn{
+  background:none;border:1px solid var(--border);
+  color:var(--muted);padding:6px 14px;border-radius:2px;
+  cursor:pointer;font-size:14px;transition:all 0.3s;
+  font-family:'Cormorant Garamond',serif;letter-spacing:0.05em;
+}
+.theme-btn:hover{border-color:var(--gold);color:var(--gold);}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  text-align:center;padding:0 40px;
+}
+.hero-bg-art{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 60% at 50% 50%, rgba(139,26,26,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(200,152,42,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 30% 30% at 80% 20%, rgba(200,152,42,0.06) 0%, transparent 50%);
+  pointer-events:none;
+}
+.hero-ornament{
+  position:absolute;
+  font-size:340px;
+  color:rgba(200,152,42,0.03);
+  font-family:'Cinzel Decorative',serif;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+  white-space:nowrap;
+  letter-spacing:-0.05em;
+}
+.hero-eyebrow{
+  font-family:'Cormorant Garamond',serif;
+  font-size:12px;letter-spacing:0.35em;
+  color:var(--gold);text-transform:uppercase;
+  margin-bottom:24px;opacity:0;
+  animation:fadeUp 1s 0.3s forwards;
+}
+.hero-title{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(36px,7vw,90px);
+  color:var(--gold-pale);
+  line-height:1.05;
+  margin-bottom:16px;
+  text-shadow:0 0 80px rgba(200,152,42,0.3);
+  opacity:0;animation:fadeUp 1s 0.5s forwards;
+}
+.hero-sub{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(14px,2vw,22px);
+  color:var(--muted);font-style:italic;
+  letter-spacing:0.05em;
+  margin-bottom:48px;
+  opacity:0;animation:fadeUp 1s 0.7s forwards;
+}
+.hero-divider{
+  width:120px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:0 auto 48px;
+  opacity:0;animation:fadeUp 1s 0.9s forwards;
+}
+.scroll-hint{
+  position:absolute;bottom:40px;
+  font-size:11px;letter-spacing:0.3em;
+  color:var(--muted);text-transform:uppercase;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  animation:pulse 2s infinite;
+}
+.scroll-hint::after{
+  content:'';width:1px;height:40px;
+  background:linear-gradient(to bottom,var(--gold),transparent);
+}
+
+/* SECTIONS */
+.section{
+  max-width:1200px;margin:0 auto;
+  padding:80px 40px;position:relative;
+}
+.section-eyebrow{
+  font-size:11px;letter-spacing:0.4em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:12px;
+}
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(28px,4vw,52px);
+  color:var(--gold-pale);
+  line-height:1.1;margin-bottom:40px;
+}
+.section-title em{font-style:italic;color:var(--gold);}
+
+/* FACT BANNER */
+.fact-banner{
+  border-left:3px solid var(--gold);
+  padding:20px 28px;
+  background:rgba(200,152,42,0.05);
+  margin:40px 0;
+  position:relative;
+  overflow:hidden;
+}
+.fact-banner::before{
+  content:'';position:absolute;
+  top:0;left:0;width:3px;height:100%;
+  background:linear-gradient(to bottom,var(--gold),var(--crimson),var(--gold));
+}
+.fact-banner p{font-size:18px;line-height:1.7;font-style:italic;color:var(--text);}
+.fact-banner .fact-num{
+  font-family:'Cinzel Decorative';
+  font-size:72px;color:rgba(200,152,42,0.07);
+  position:absolute;right:20px;top:50%;transform:translateY(-50%);
+  line-height:1;pointer-events:none;
+}
+
+/* CARDS GRID */
+.cards-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:2px;margin:40px 0;
+}
+.card{
+  background:var(--card);
+  padding:32px 28px;
+  border:1px solid rgba(200,152,42,0.08);
+  position:relative;overflow:hidden;
+  transition:all 0.4s ease;
+  cursor:default;
+}
+.card::before{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  transform:scaleX(0);transition:transform 0.4s;
+}
+.card:hover{background:var(--card2);border-color:rgba(200,152,42,0.2);}
+.card:hover::before{transform:scaleX(1);}
+.card-icon{font-size:32px;margin-bottom:16px;display:block;}
+.card-title{
+  font-family:'Playfair Display',serif;
+  font-size:20px;color:var(--gold-pale);
+  margin-bottom:10px;
+}
+.card-body{
+  font-size:16px;color:var(--muted);
+  line-height:1.75;
+}
+.card-tag{
+  display:inline-block;margin-top:16px;
+  font-size:10px;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--gold);border:1px solid rgba(200,152,42,0.3);
+  padding:3px 10px;border-radius:0;
+}
+
+/* TIMELINE */
+.timeline{margin:40px 0;position:relative;padding-left:40px;}
+.timeline::before{
+  content:'';position:absolute;
+  left:16px;top:0;bottom:0;width:1px;
+  background:linear-gradient(to bottom,transparent,var(--gold),var(--gold),transparent);
+}
+.tl-item{position:relative;margin-bottom:48px;}
+.tl-dot{
+  position:absolute;left:-32px;top:6px;
+  width:10px;height:10px;
+  background:var(--gold);border-radius:50%;
+  box-shadow:0 0 12px rgba(200,152,42,0.5);
+}
+.tl-year{
+  font-family:'Cinzel Decorative';
+  font-size:11px;letter-spacing:0.2em;
+  color:var(--gold);margin-bottom:6px;
+}
+.tl-title{
+  font-family:'Playfair Display';
+  font-size:20px;color:var(--gold-pale);margin-bottom:8px;
+}
+.tl-text{font-size:16px;color:var(--muted);line-height:1.75;}
+
+/* ACCORDION */
+.acc{margin:40px 0;}
+.acc-item{border-bottom:1px solid var(--border);}
+.acc-btn{
+  width:100%;background:none;border:none;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 0;cursor:pointer;
+  font-family:'Playfair Display',serif;
+  font-size:18px;color:var(--text);text-align:left;
+  transition:color 0.3s;
+}
+.acc-btn:hover{color:var(--gold-pale);}
+.acc-arrow{
+  font-size:14px;color:var(--gold);
+  transition:transform 0.3s;flex-shrink:0;margin-left:16px;
+}
+.acc-item.open .acc-arrow{transform:rotate(180deg);}
+.acc-body{
+  max-height:0;overflow:hidden;
+  transition:max-height 0.4s ease,padding 0.3s;
+}
+.acc-item.open .acc-body{max-height:300px;padding-bottom:20px;}
+.acc-body p{font-size:16px;color:var(--muted);line-height:1.8;}
+
+/* QUOTES */
+.quote-block{
+  position:relative;
+  padding:40px 56px;
+  margin:40px 0;
+  text-align:center;
+}
+.quote-block::before,.quote-block::after{
+  content:'"';
+  font-family:'Cinzel Decorative';
+  font-size:100px;color:rgba(200,152,42,0.12);
+  position:absolute;line-height:1;
+}
+.quote-block::before{top:0;left:16px;}
+.quote-block::after{content:'"';bottom:-30px;right:16px;}
+.quote-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(18px,2.5vw,28px);
+  font-style:italic;color:var(--text);
+  line-height:1.7;
+}
+.quote-author{
+  display:block;margin-top:20px;
+  font-size:13px;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--gold);
+}
+
+/* GALLERY */
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:3px;margin:40px 0;
+}
+.gallery-item{
+  position:relative;aspect-ratio:1;
+  background:var(--card);
+  border:1px solid rgba(200,152,42,0.07);
+  overflow:hidden;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.4s;
+}
+.gallery-item:hover{border-color:rgba(200,152,42,0.3);}
+.gallery-item:hover .gallery-label{opacity:1;transform:translateY(0);}
+.gallery-item-inner{
+  font-size:52px;
+  transition:transform 0.4s;
+}
+.gallery-item:hover .gallery-item-inner{transform:scale(1.1);}
+.gallery-label{
+  position:absolute;bottom:0;left:0;right:0;
+  background:rgba(5,3,2,0.9);
+  padding:12px;text-align:center;
+  font-size:13px;color:var(--gold-pale);
+  letter-spacing:0.1em;
+  opacity:0;transform:translateY(10px);
+  transition:all 0.3s;
+}
+
+/* QUIZ */
+.quiz-box{
+  background:var(--card);
+  border:1px solid var(--border);
+  padding:40px;margin:40px 0;
+}
+.quiz-q{
+  font-family:'Playfair Display',serif;
+  font-size:22px;color:var(--gold-pale);
+  margin-bottom:24px;line-height:1.4;
+}
+.quiz-options{display:flex;flex-direction:column;gap:12px;}
+.quiz-opt{
+  background:none;border:1px solid var(--border);
+  padding:14px 20px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:17px;color:var(--text);
+  text-align:left;cursor:pointer;
+  transition:all 0.3s;letter-spacing:0.02em;
+}
+.quiz-opt:hover{border-color:var(--gold);color:var(--gold-pale);background:rgba(200,152,42,0.05);}
+.quiz-opt.correct{border-color:#4CAF50;color:#81c784;background:rgba(76,175,80,0.08);}
+.quiz-opt.wrong{border-color:#c62828;color:#ef9a9a;background:rgba(198,40,40,0.08);}
+.quiz-result{
+  margin-top:20px;padding:14px 20px;
+  font-size:16px;letter-spacing:0.05em;
+  display:none;
+}
+.quiz-result.show{display:block;}
+.quiz-result.correct-r{border-left:3px solid #4CAF50;color:#81c784;}
+.quiz-result.wrong-r{border-left:3px solid #c62828;color:#ef9a9a;}
+.quiz-progress{
+  display:flex;gap:8px;margin-bottom:24px;
+}
+.quiz-pip{width:8px;height:8px;border-radius:50%;background:var(--border);transition:background 0.3s;}
+.quiz-pip.done{background:var(--gold);}
+
+/* STATS */
+.stats-row{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:1px;margin:40px 0;
+}
+.stat-box{
+  background:var(--card);
+  padding:32px 24px;text-align:center;
+  border:1px solid rgba(200,152,42,0.07);
+}
+.stat-num{
+  font-family:'Cinzel Decorative',serif;
+  font-size:40px;color:var(--gold);
+  display:block;margin-bottom:8px;
+}
+.stat-label{
+  font-size:13px;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--muted);
+}
+
+/* SEARCH */
+.search-wrap{
+  position:relative;margin:32px 0;
+}
+.search-input{
+  width:100%;padding:14px 20px 14px 48px;
+  background:var(--card);
+  border:1px solid var(--border);
+  color:var(--text);
+  font-family:'Cormorant Garamond',serif;
+  font-size:17px;outline:none;
+  transition:border-color 0.3s;
+}
+.search-input:focus{border-color:var(--gold);}
+.search-input::placeholder{color:var(--muted);}
+.search-icon{
+  position:absolute;left:16px;top:50%;
+  transform:translateY(-50%);
+  font-size:18px;color:var(--muted);pointer-events:none;
+}
+
+/* MODAL */
+.modal{
+  position:fixed;inset:0;
+  background:rgba(2,1,0,0.96);
+  z-index:1000;display:none;
+  align-items:center;justify-content:center;
+}
+.modal.show{display:flex;}
+.modal-inner{text-align:center;max-width:600px;padding:40px;}
+.modal-icon{font-size:80px;margin-bottom:24px;display:block;}
+.modal-title{
+  font-family:'Playfair Display',serif;
+  font-size:28px;color:var(--gold-pale);margin-bottom:12px;
+}
+.modal-text{font-size:17px;color:var(--muted);line-height:1.8;margin-bottom:28px;}
+.modal-close{
+  background:none;border:1px solid var(--border);
+  color:var(--muted);padding:10px 28px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:15px;letter-spacing:0.1em;
+  cursor:pointer;transition:all 0.3s;
+}
+.modal-close:hover{border-color:var(--gold);color:var(--gold);}
+
+/* DIVIDERS */
+.divider{
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(200,152,42,0.2),transparent);
+  margin:20px 0;
+}
+.sep{
+  text-align:center;
+  font-family:'Cinzel Decorative';
+  font-size:24px;color:rgba(200,152,42,0.2);
+  letter-spacing:0.3em;padding:20px 0;
+}
+
+/* BACK LINK */
+.back-link{
+  display:block;text-align:center;
+  padding:40px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:15px;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--muted);
+  text-decoration:none;transition:color 0.3s;
+}
+.back-link:hover{color:var(--gold);}
+
+/* LIGHT MODE */
+body.light{
+  --deep:#F8F4EC;
+  --surface:#F0EAE0;
+  --card:#EDE5D5;
+  --card2:#E5DBC8;
+  --text:#2A1F10;
+  --muted:#7A6040;
+  --border:rgba(120,80,20,0.2);
+  background:var(--deep);
+}
+body.light::before{display:none;}
+body.light nav{background:rgba(248,244,236,0.95);}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+@keyframes pulse{0%,100%{opacity:0.5;}50%{opacity:1;}}
+@keyframes shimmer{0%{background-position:-200% 0;}100%{background-position:200% 0;}}
+
+.reveal{opacity:0;transform:translateY(32px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:none;}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="ring"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">Қазақ Мәдениеті</div>
+    <ul class="nav-links">
+      <li><a href="#traditions">Дәстүрлер</a></li>
+      <li><a href="#history">Тарих</a></li>
+      <li><a href="#art">Өнер</a></li>
+      <li><a href="#food">Тағам</a></li>
+      <li><a href="#quiz">Викторина</a></li>
+    </ul>
+    <button class="theme-btn" onclick="toggleTheme()">☽ / ☀</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-art"></div>
+  <div class="hero-ornament">✦</div>
+  <p class="hero-eyebrow">Ұлы дала өркениеті</p>
+  <h1 class="hero-title">Дәстүр<br>&amp; Мәдениет</h1>
+  <p class="hero-sub">Көшпелі халықтың мәңгілік мұрасы</p>
+  <div class="hero-divider"></div>
+  <div class="scroll-hint">Төмен</div>
+</section>
+
+<div class="sep">✦ ✦ ✦</div>
+
+<!-- SEARCH -->
+<div class="section" style="padding-bottom:0;">
+  <div class="search-wrap reveal">
+    <span class="search-icon">🔍</span>
+    <input class="search-input" type="text" id="searchInput" placeholder="Мазмұн іздеу..." oninput="doSearch(this.value)">
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="section" id="traditions">
+  <p class="section-eyebrow reveal">Деректер мен санақ</p>
+  <h2 class="section-title reveal">Қазақ халқы туралы <em>сандар</em></h2>
+  <div class="stats-row reveal">
+    <div class="stat-box">
+      <span class="stat-num" data-target="3000">0</span>
+      <span class="stat-label">Жылдан астам тарих</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num" data-target="19">0</span>
+      <span class="stat-label">Миллион халық</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num" data-target="600">0</span>
+      <span class="stat-label">Жыраулар мен ақындар</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num" data-target="40">0</span>
+      <span class="stat-label">Рулық ру тармағы</span>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- CARDS -->
+<div class="section">
+  <p class="section-eyebrow reveal">Мәдени қазынамыз</p>
+  <h2 class="section-title reveal">Негізгі <em>дәстүрлер</em></h2>
+  <div class="fact-banner reveal">
+    <p>Қазақ мәдениеті — ұлы даланың жел мен жұлдыздары сияқты мәңгі. Ол тек өткенді ғана емес, болашақты да байытады.</p>
+    <span class="fact-num">I</span>
+  </div>
+  <div class="cards-grid searchable" id="cardsSection">
+    <div class="card reveal">
+      <span class="card-icon">🏠</span>
+      <div class="card-title">Киіз үй</div>
+      <div class="card-body">Қазақтың ұлттық баспанасы — керемет инженерлік шешім. Бір-екі сағатта орнатылып, бөлшектеледі. Ішкі безендіруі — таза өнер туындысы.</div>
+      <span class="card-tag">Сәулет</span>
+    </div>
+    <div class="card reveal">
+      <span class="card-icon">🎵</span>
+      <div class="card-title">Домбыра</div>
+      <div class="card-body">Екі ішекті ұлттық аспап. Жыраулар мен ақындардың нанын берген досы. ЮНЕСКО-ның материалдық емес мәдени мұра тізімінде.</div>
+      <span class="card-tag">Музыка</span>
+    </div>
+    <div class="card reveal">
+      <span class="card-icon">🦅</span>
+      <div class="card-title">Саятшылық</div>
+      <div class="card-body">Бүркітпен аң аулау — ежелгі дәстүр. Бүркіт шебер 7 жылдан астам дайындалады. Батыс Монғолия мен Қазақстанда сақталған.</div>
+      <span class="card-tag">Өнер</span>
+    </div>
+    <div class="card reveal">
+      <span class="card-icon">🎭</span>
+      <div class="card-title">Той дәстүрі</div>
+      <div class="card-body">Қазақ тойы — үш күнден аз болмайтын мереке. Беташар, жар-жар, қыз ұзату — бірегей рәсімдер жиынтығы.</div>
+      <span class="card-tag">Рәсім</span>
+    </div>
+    <div class="card reveal">
+      <span class="card-icon">🐎</span>
+      <div class="card-title">Ат спорты</div>
+      <div class="card-body">Байге, кокпар, аударыспақ — ұлттық ойындар. Ат — қазақтың қанатты досы, ол туралы мыңдаған жыр жазылған.</div>
+      <span class="card-tag">Спорт</span>
+    </div>
+    <div class="card reveal">
+      <span class="card-icon">🧵</span>
+      <div class="card-title">Кілем тоқу</div>
+      <div class="card-body">Қазақ кілемдері мен алаша — геометриялық өрнектердің тамаша үйлесімі. Әрбір өрнектің өз мағынасы бар.</div>
+      <span class="card-tag">Қолөнер</span>
+    </div>
+  </div>
+</div>
+
+<div class="sep">✦</div>
+
+<!-- QUOTE -->
+<div class="section">
+  <div class="quote-block reveal">
+    <p class="quote-text">Жерді сүй, жерді жырла, жерді қорға — жер ана үшін барлығын берерсің.</p>
+    <span class="quote-author">— Қазақ мақалы</span>
+  </div>
+</div>
+
+<!-- HISTORY TIMELINE -->
+<div class="section" id="history">
+  <p class="section-eyebrow reveal">Тарихи жол</p>
+  <h2 class="section-title reveal"><em>Ұлы</em> дала хронологиясы</h2>
+  <div class="timeline reveal">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">Б.з.д. VIII–III ғ.</div>
+      <div class="tl-title">Сақ дәуірі</div>
+      <div class="tl-text">Ежелгі сақ тайпалары — қазақ жерінің алғашқы иелері. «Алтын адам» осы дәуірдің ұлы символы.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">VI–VIII ғ.</div>
+      <div class="tl-title">Түркі қағанаты</div>
+      <div class="tl-text">Алтай тауынан Қара теңізге дейін созылған алып империя. Орхон жазулары — ең алғашқы түркі жазбалары.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">XV ғ.</div>
+      <div class="tl-title">Қазақ хандығының құрылуы</div>
+      <div class="tl-text">1465 жылы Жәнібек пен Керей хандардың бастауымен дербес қазақ мемлекеті құрылды. Ұлттың тарихи бастауы осы кезең.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">XVIII ғ.</div>
+      <div class="tl-title">Қалмақ шабуылы / Ақтабан шұбырынды</div>
+      <div class="tl-text">Ұлы жойқын соғыс кезеңі. Бірақ халық ерлігі мен Абылай хан бастаған қарсылық жеңіске жетті.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1991</div>
+      <div class="tl-title">Тәуелсіздік</div>
+      <div class="tl-text">16 желтоқсан 1991 — Қазақстан Республикасы тәуелсіздігін жариялады. Жаңа тарих жаңа беттен басталды.</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ACCORDION: ART -->
+<div class="section" id="art">
+  <p class="section-eyebrow reveal">Мәдениет пен өнер</p>
+  <h2 class="section-title reveal">Тереңірек <em>танысайық</em></h2>
+  <div class="acc reveal">
+    <div class="acc-item">
+      <button class="acc-btn">
+        <span>🎶 Жыраулар поэзиясы</span>
+        <span class="acc-arrow">▼</span>
+      </button>
+      <div class="acc-body">
+        <p>Ордада ханның қасында әр уақытта ақылшы жыраулар болған. Жыраулар - халық поэзиясын жасаған ақылғөй даналар. Олар заманының өздері куә болған елеулі уақиғаларын, тарихи кезеңдерді жырға қосқан...
+
+Жыраулар поэзиясына дейінгі әдебиет халык жасаған ауыз әдебиеті деп аталды. Жыраулар поэзиясы Қазақ хандығы құрылғаннан бастап (XV ғасыр) өріс алды. XV ғасырда Асан Қайғы, Казтуған жыраулар өмір сүрді.
+
+Жырауларды халык, қадір тұтқан. Ел толқыған кезде, бүліншілік шыққанда немесе ел шетіне жау келғен кездерде ақыл, кеңес сұрайтын болған. Мұндай кезде жырау жұртшылықты абыржымауға шақырып, оларға күш-қуат беріп (дем беріп), істің немен тынатыны жайлы болжамдар айтып отырған. Жыраулар поэзиясы ХV-ХVII ғасырлар аралығын қамтиды.
+
+Жырау деген атау "жыр" сөзінен шыққан. Жыршы деп көптеген эпостық жырларды жатқа білетін, дайын репертуары бар айтқыштарды таныған. Жыраулар өз шығармаларын ақыл-нақыл, өсиет түрінде айтқан. Олардың толғауларының негізгі тақырыптары - туған жерді, елді сүю, Отанды қорғау, елді бірлікке шақыру, адамгершілік қасиетті насихаттау.</p>
+      </div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-btn">
+        <span>🏺 Зергерлік өнер</span>
+        <span class="acc-arrow">▼</span>
+      </button>
+      <div class="acc-body">
+        <p>Қазақтың зергерлік өнері - тамырын тереңнен алатын дәстүрлі мәдениеттің көрікті және көрнекті саласы. Зергер болу киелі де қасиетті өнер саналған. Оған ең алдымен табиғаттан дарыған тума талант керек. Екіншіден, ол - атадан балаға немесе ұстаздан шәкіртке ауысып отыратын тылсым сыры бар, халықтың дәстүрлі дүниетанымымен, тарихи болмыс-бітімімен, салт-дәстүрімен байып отыратын қастерлі кәсіп. Дәстүрлі зергерлік өнерде шеберлер әр түрлі құрал-саймандарды өздері жасап пайдаланған. Оларға мыналар жатады: көрік, қышқаш, төс, сым тартқыш. Зергерлердің аса көп жасайтыны - әйелдердің әшекей бұйымдары. Қазақ әйелдері кеуделеріне алқа, құлақтарына сырға, шаштарына шолпы, білектеріне білезік, саусақтарына жүзік таққан. Бір-біріне үзбелеп бекітілген үлкенді-кішілі өрнекті алқалардан құралатын салмақты да салтанатты өңіржиектер аса көзтартарлық әсем болады. Қатар-қатар тізбектелген тастар қондырылып жасалған тамақ алқа асыл матамен әдіптеледі. Ал інжу-маржан қадалған тамақшалар - қыздар жиі тағатын бұйымдар. Кеудеге тағылатын әшекейлер қатарына түрлі-түсті, сәнді түйреуіштерді, асыл тасты тұмарларды, небір қымбат тастармен безендірілген таналар мен күмістен соғылған түймелерді, ілгешектерді жатқызуға болады.</p>
+      </div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-btn">
+        <span>📜 Қазақ эпосы</span>
+        <span class="acc-arrow">▼</span>
+      </button>
+      <div class="acc-body">
+        <p></p>Құрамына аңыз, ертегі, әңгіме, новелла, повесть, роман, эпик. поэма, эпопея жанрлары, сондай-ақ көркем очерктер кіреді. Эпостың басты ерекшелігі – өзі әңгімелеп отырған өмір құбылыстарын кең көлемде, эпик. тұрғыдан қамтып, кейіпкер образын, көркем әдебиеттің алуан түрлі әдістерін мейлінше мол қамту арқылы суреттеу. Көбінесе шығарма жазылудан әлдеқашан бұрын болған оқиға туралы жазылатындықтан, эпоста баяндау тәсілі басым болып келеді. Эпостық шығармада суреттелетін оқиға оған тікелей куәгер болған адамның атынан баяндалады. Мұндай шығармалардың ерекшелігі оған бірігетін жанрлардың ішкі өзгешеліктерінен айқын көрінеді. Эпостық шығармалар халық ауыз әдебиетінен бастау алады. Ең көне эпостық жанр – ертегі, ол барлық халықтың ауыз әдебиетінде бар. Ертегіде оқиға үнемі ертекшінің атымен баяндалады. Онда адамдардың күнделікті тұрмыс-тіршілігі (тұрмыс-салт ертегілері), қиялдан туған түрлі ғажайып оқиғалар (қиял-ғажайып ертегілер), адамдар мен жануарлар арасындағы жайттар (хайуанатар туралы ертегілер), белгілі бір ертегілік кейіпкердің бастан кешкен қызғылықты оқиғалары (Алдар көсе, Қожанасыр әңгімелері) сөз болады. Эпостық жанрдың ендігі бір түрі – аңыз әңгімелерде нақтылық, тарихилық сипат басым (мыс., Жиренше шешен, әз-Жәнібек туралы аңыз әңгімелер). Шағын көлемдегі эпостық жанрларға көркем очерк, новелла, әңгімелер жатады.
+      </div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-btn">
+        <span>🌺 Наурыз мерекесі</span>
+        <span class="acc-arrow">▼</span>
+      </button>
+      <div class="acc-body">
+        <p>Наурыз мейрамы — ежелгі заманнан қалыптасқан жыл бастау мейрамы. Қазіргі күнтізбе бойынша (наурыздың 22) күн мен түннің теңесуі кезіне келеді. Көне парсы тілінде нава=жаңа + рәзаңһ=күн, «жаңа күн» мағынасында, қазіргі парсы тілінде де сол мағынамен қалған (но=жаңа + роуз=күн; мағынасы «жаңа күн»), яғни «жаңа жылды» (күн өсуін белгілеуі) білдіреді.
+
+2010 жылғы 10 мамырдан бастап Біріккен Ұлттар Ұйымының Бас ассамблеясының 64-қарарына сәйкес 21 наурыз «Халықаралық Наурыз күні» болып аталып келеді.[1] Бас ассамблея өзінің берген түсініктемесінде «Наурызды көктем мерекесі ретінде 3000 жылдан бері Балқан түбегінде, Қара теңіз аймағында, Кавказда, Орта Азияда және Таяу Шығыста 300 миллион адам тойлап келе жатқандығын» мәлімдеді. Ал ЮНЕСКО болса, 2009 жылғы 30 қыркүйекте Наурыз мейрамын адамзаттың материалдық емес мәдени мұра тізіміне енгізді.[2]</p>
+      </div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-btn">
+        <span>🏇 Ұлттық ойындар</span>
+        <span class="acc-arrow">▼</span>
+      </button>
+      <div class="acc-body">
+        <p>Ойын сауық, әдет-ғұрып ойындарының бір түрі - "Тоғыз аяқ, тоғыз табақ". Бұл әсіресе қазақтың баласын үйлендірерде қыздың әкесіне барып, құда түскенде, екі жақтың келісімі жарасқан шат-шадыман, туыстық жарастық көңіл күйді білдірген. Осы құда түсу кезінде қонақ сыйларын "тоғыз аяқ, тоғыз табақ" деп атаған. Халықтың әдетінде жайшылықтағы қонақ асы бөлек те, құданың асы бөлек берілген. Құдалардың арасындағы сөз әбден келісіліп болғаннан кейін, енді құданың қайтардағы қонақ асасы тағы бөлек - "құйрық-бауыр" болған. Мұнда құйрық май мен бауыр туралып, оған қосымша айран араластырып, қайтар жолда жесең де жейсің, жемесең де жейсің деген ойын-кәде жасаған. Жемесең тойғаныңның белгісі деп, құдаларға асатқан кезде айранды бет-аузына дейін түгелдей жағып шыққан. Құда енді бұл асатудан тек кәдесін жасап барып әрең құтылған. "Құйрық-бауыр" асататын көбінесе жас келіншектер болып келеді де, олар асататын адамдарына арнайы ән айтумен болады. Қатынасушылар көбінесе тапқырлық, шапшаңдық көрсетіп жазадан құтылып кетуге, асатушылардың саусақтарын тістеп алуға тырысады.</p>Ойын сауық, әдет-ғұрып ойындарының бір түрі - "Тоғыз аяқ, тоғыз табақ". Бұл әсіресе қазақтың баласын үйлендірерде қыздың әкесіне барып, құда түскенде, екі жақтың келісімі жарасқан шат-шадыман, туыстық жарастық көңіл күйді білдірген. Осы құда түсу кезінде қонақ сыйларын "тоғыз аяқ, тоғыз табақ" деп атаған. Халықтың әдетінде жайшылықтағы қонақ асы бөлек те, құданың асы бөлек берілген. Құдалардың арасындағы сөз әбден келісіліп болғаннан кейін, енді құданың қайтардағы қонақ асасы тағы бөлек - "құйрық-бауыр" болған. Мұнда құйрық май мен бауыр туралып, оған қосымша айран араластырып, қайтар жолда жесең де жейсің, жемесең де жейсің деген ойын-кәде жасаған. Жемесең тойғаныңның белгісі деп, құдаларға асатқан кезде айранды бет-аузына дейін түгелдей жағып шыққан. Құда енді бұл асатудан тек кәдесін жасап барып әрең құтылған. "Құйрық-бауыр" асататын көбінесе жас келіншектер болып келеді де, олар асататын адамдарына арнайы ән айтумен болады. Қатынасушылар көбінесе тапқырлық, шапшаңдық көрсетіп жазадан құтылып кетуге, асатушылардың саусақтарын тістеп алуға тырысады.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sep">✦</div>
+
+<!-- FOOD GALLERY -->
+<div class="section" id="food">
+  <p class="section-eyebrow reveal">Ас мәдениеті</p>
+  <h2 class="section-title reveal">Ұлттық <em>тағамдар</em></h2>
+  <div class="fact-banner reveal">
+    <p>Қазақ асханасы — дала өмірінің айнасы. Ет, ұн, сүт — негізгі үштік. Қонақ алдына қойылған ас — ізеттіліктің жоғары белгісі.</p>
+    <span class="fact-num">II</span>
+  </div>
+  <div class="gallery-grid reveal" id="gallery">
+    <div class="gallery-item" onclick="openModal('🥩','Бешбармақ','Бес саусақпен жейтін ет пен кеспе тағамы — қазақтың ең басты ұлттық дастарқаны. Сыйлы қонаққа тілінген жамбас пен жал беріледі.')">
+      <span class="gallery-item-inner">🥩</span>
+      <div class="gallery-label">Бешбармақ</div>
+    </div>
+    <div class="gallery-item" onclick="openModal('🌭','Қазы','Жылқы еті мен майынан жасалған дәстүрлі шұжық. Ысталып немесе пісіріліп беріледі. Тек сыйлы қонаққа арналған.')">
+      <span class="gallery-item-inner">🌭</span>
+      <div class="gallery-label">Қазы</div>
+    </div>
+    <div class="gallery-item" onclick="openModal('🍞','Баурсақ','Майда қуырылған нан. Той мен мерекенің міндетті тағамы. Дөңгелек пішіні — толықтық пен берекенің символы.')">
+      <span class="gallery-item-inner">🍞</span>
+      <div class="gallery-label">Баурсақ</div>
+    </div>
+    <div class="gallery-item" onclick="openModal('🥛','Қымыз','Бие сүтінен ашытылған сусын. Ежелден дәрілік қасиеті бар деп саналады. Жазда дала кезіп жүргенде кез-келген үйде ұсынылады.')">
+      <span class="gallery-item-inner">🥛</span>
+      <div class="gallery-label">Қымыз</div>
+    </div>
+    <div class="gallery-item" onclick="openModal('🍲','Сорпа','Сорпа — нәрлі ет сорпасы. Қонақ алдына ең алдымен сорпа қойылады. Ішіп болған соң, иесіне «рақмет» деп қайтарылады.')">
+      <span class="gallery-item-inner">🍲</span>
+      <div class="gallery-label">Сорпа</div>
+    </div>
+    <div class="gallery-item" onclick="openModal('🧆','Нан','Қазақ нандары — шелпек, тандыр нан, жайма нан. Шелпек аза да, мереке де беріледі, руханий мəні бар.')">
+      <span class="gallery-item-inner">🧆</span>
+      <div class="gallery-label">Дәстүрлі нан</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- QUIZ -->
+<div class="section" id="quiz">
+  <p class="section-eyebrow reveal">Білімді тексер</p>
+  <h2 class="section-title reveal">Қазақ мәдениеті <em>викторинасы</em></h2>
+  <div class="quiz-box reveal" id="quizBox">
+    <div class="quiz-progress" id="quizProgress"></div>
+    <p class="quiz-q" id="quizQ"></p>
+    <div class="quiz-options" id="quizOpts"></div>
+    <div class="quiz-result" id="quizRes"></div>
+  </div>
+</div>
+
+<!-- BACK -->
+<a href="#" class="back-link">↑ Жоғары оралу</a>
+
+<!-- MODAL -->
+<div class="modal" id="modal" onclick="closeModal()">
+  <div class="modal-inner" onclick="event.stopPropagation()">
+    <span class="modal-icon" id="mIcon"></span>
+    <h3 class="modal-title" id="mTitle"></h3>
+    <p class="modal-text" id="mText"></p>
+    <button class="modal-close" onclick="closeModal()">Жабу</button>
+  </div>
+</div>
+
+<script>
+/* CURSOR */
+const cur=document.getElementById('cur'),ring=document.getElementById('ring');
+document.addEventListener('mousemove',e=>{
+  cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';
+  ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';
+});
+
+/* THEME */
+function toggleTheme(){document.body.classList.toggle('light');}
+
+/* SEARCH */
+function doSearch(v){
+  const q=v.toLowerCase().trim();
+  document.querySelectorAll('.card,.tl-item,.acc-item').forEach(el=>{
+    el.style.opacity=(!q||el.innerText.toLowerCase().includes(q))?'1':'0.25';
+  });
+}
+
+/* SCROLL REVEAL */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+/* COUNTER ANIMATION */
+function animateCount(el){
+  const target=+el.dataset.target;
+  let count=0;
+  const step=Math.ceil(target/60);
+  const t=setInterval(()=>{
+    count=Math.min(count+step,target);
+    el.textContent=count.toLocaleString();
+    if(count>=target)clearInterval(t);
+  },25);
+}
+const cObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){animateCount(e.target);cObs.unobserve(e.target);}});
+},{threshold:0.5});
+document.querySelectorAll('[data-target]').forEach(el=>cObs.observe(el));
+
+/* ACCORDION */
+document.querySelectorAll('.acc-btn').forEach(btn=>{
+  btn.onclick=()=>{
+    const item=btn.parentElement;
+    const isOpen=item.classList.contains('open');
+    document.querySelectorAll('.acc-item.open').forEach(i=>i.classList.remove('open'));
+    if(!isOpen)item.classList.add('open');
+  };
+});
+
+/* MODAL */
+function openModal(icon,title,text){
+  document.getElementById('mIcon').textContent=icon;
+  document.getElementById('mTitle').textContent=title;
+  document.getElementById('mText').textContent=text;
+  document.getElementById('modal').classList.add('show');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('modal').classList.remove('show');
+  document.body.style.overflow='';
+}
+
+/* QUIZ */
+const quizData=[
+  {q:'Домбыра неше ішекті?',opts:['2','3','4','5'],ans:0},
+  {q:'Наурыз мерекесі қай күні тойланады?',opts:['21 наурыз','22 наурыз','1 сәуір','15 наурыз'],ans:1},
+  {q:'«Алтын адам» табылған жер?',opts:['Ыстықкөл','Тянь-Шань','Есік қорғаны','Арал теңізі'],ans:2},
+  {q:'Қазақ хандығы қай жылы құрылды?',opts:['1455','1465','1480','1500'],ans:1},
+  {q:'Бешбармақтың сөзбе-сөз мағынасы қандай?',opts:['Бес тағам','Бес саусақ','Ет асы','Дастархан'],ans:1},
+];
+let qIdx=0,score=0,answered=false;
+
+function buildQuiz(){
+  const pips=document.getElementById('quizProgress');
+  pips.innerHTML=quizData.map((_,i)=>`<div class="quiz-pip${i<qIdx?' done':''}"></div>`).join('');
+  const data=quizData[qIdx];
+  document.getElementById('quizQ').textContent=`${qIdx+1}. ${data.q}`;
+  const opts=document.getElementById('quizOpts');
+  opts.innerHTML='';
+  answered=false;
+  data.opts.forEach((o,i)=>{
+    const btn=document.createElement('button');
+    btn.className='quiz-opt';btn.textContent=o;
+    btn.onclick=()=>selectOpt(btn,i,data.ans);
+    opts.appendChild(btn);
+  });
+  const res=document.getElementById('quizRes');
+  res.className='quiz-result';res.textContent='';
+}
+
+function selectOpt(btn,i,ans){
+  if(answered)return;answered=true;
+  const opts=document.querySelectorAll('.quiz-opt');
+  opts.forEach((b,j)=>{
+    if(j===ans)b.classList.add('correct');
+    else if(j===i)b.classList.add('wrong');
+    b.style.pointerEvents='none';
+  });
+  const correct=i===ans;
+  if(correct)score++;
+  const res=document.getElementById('quizRes');
+  res.textContent=correct?'✓ Дұрыс жауап!':'✗ Қате. Дұрыс жауап: '+quizData[qIdx].opts[ans];
+  res.className='quiz-result show '+(correct?'correct-r':'wrong-r');
+  setTimeout(()=>{
+    qIdx++;
+    if(qIdx<quizData.length){buildQuiz();}
+    else{showScore();}
+  },1600);
+}
+
+function showScore(){
+  document.getElementById('quizBox').innerHTML=`
+    <div style="text-align:center;padding:20px 0;">
+      <div style="font-family:'Cinzel Decorative';font-size:56px;color:var(--gold);margin-bottom:16px;">${score}/${quizData.length}</div>
+      <p style="font-size:20px;color:var(--muted);margin-bottom:8px;">${score===quizData.length?'Тамаша! Сіз қазақ мәдениетін жақсы білесіз!':score>=3?'Жақсы нәтиже! Одан әрі оқып үйреніңіз.':'Үздіксіз оқыңыз — мәдениетімізді тереңірек танып біліңіз.'}</p>
+      <button class="quiz-opt" style="margin-top:20px;width:auto;padding:12px 32px;" onclick="qIdx=0;score=0;buildQuiz();">Қайта бастау</button>
+    </div>`;
+}
+
+buildQuiz();
+</script>
+</body>
+</html>

@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Қазақ хандығы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --gold:        #C9963A;
+  --gold-light:  #E8C06A;
+  --gold-pale:   #F5DFA0;
+  --gold-dark:   #7A5A1E;
+  --gold-glow:   rgba(201,150,58,0.18);
+  --bg-deep:     #080604;
+  --bg-card:     rgba(14,10,5,0.96);
+  --bg-surface:  rgba(22,16,8,0.88);
+  --text-main:   #EAD9BC;
+  --text-body:   #C4AD8A;
+  --text-muted:  #7A6E5A;
+  --border:      rgba(201,150,58,0.15);
+  --border-mid:  rgba(201,150,58,0.35);
+  --border-bold: rgba(201,150,58,0.55);
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-body:    'Cormorant Garamond', Georgia, serif;
+  --font-ui:      'Montserrat', sans-serif;
+  --radius:      8px;
+  --radius-lg:   16px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  font-size: 19px;
+  line-height: 1.85;
+  color: var(--text-main);
+  background-color: var(--bg-deep);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── GRAIN OVERLAY ── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px;
+}
+
+/* ── STARFIELD BG ── */
+.starfield {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+}
+.starfield::before, .starfield::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, rgba(232,192,106,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 30% 70%, rgba(232,192,106,0.4) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 50% 40%, rgba(232,192,106,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 15%, rgba(232,192,106,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 85% 60%, rgba(232,192,106,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 20% 85%, rgba(232,192,106,0.3) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 60% 90%, rgba(232,192,106,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 92% 35%, rgba(232,192,106,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 45% 55%, rgba(232,192,106,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 75% 80%, rgba(232,192,106,0.4) 0%, transparent 100%);
+}
+.starfield::after {
+  background-image:
+    radial-gradient(1px 1px at 15% 45%, rgba(232,192,106,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 40% 10%, rgba(232,192,106,0.5) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 65% 30%, rgba(232,192,106,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 80% 75%, rgba(232,192,106,0.35) 0%, transparent 100%),
+    radial-gradient(1px 1px at 25% 95%, rgba(232,192,106,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 55% 65%, rgba(232,192,106,0.3) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 90% 10%, rgba(232,192,106,0.5) 0%, transparent 100%);
+  animation: twinkle 8s ease-in-out infinite alternate;
+}
+@keyframes twinkle {
+  0%   { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+/* ── AMBIENT LIGHT ── */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% -10%, rgba(201,150,58,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 80% 100%, rgba(201,150,58,0.06) 0%, transparent 50%);
+}
+
+/* ── NAVBAR ── */
+.navbar {
+  position: fixed;
+  top: 0; width: 100%;
+  z-index: 200;
+  background: rgba(6,4,2,0.85);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  height: 56px;
+}
+.navbar a {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.3s;
+  position: relative;
+}
+.navbar a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.35s ease;
+}
+.navbar a:hover { color: var(--gold-light); }
+.navbar a:hover::after { width: 100%; }
+.nav-ornament { color: var(--border-mid); font-size: 10px; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 24px 60px;
+  position: relative;
+}
+
+.hero-ornament {
+  font-size: 11px;
+  font-family: var(--font-ui);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeDown 1s 0.2s ease forwards;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(42px, 7vw, 82px);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  color: var(--gold-pale);
+  margin-bottom: 8px;
+  opacity: 0;
+  animation: fadeDown 1s 0.4s ease forwards;
+  text-shadow: 0 0 60px rgba(201,150,58,0.3);
+}
+
+.hero-title em {
+  display: block;
+  font-size: 0.42em;
+  font-style: normal;
+  letter-spacing: 0.22em;
+  color: var(--gold);
+  font-family: var(--font-ui);
+  font-weight: 300;
+  margin-top: 10px;
+}
+
+.hero-line {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  margin: 32px auto;
+  opacity: 0;
+  animation: fadeIn 1s 0.8s ease forwards;
+}
+
+.hero-dates {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-style: italic;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  opacity: 0;
+  animation: fadeIn 1s 1s ease forwards;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  animation: fadeIn 1s 1.4s ease forwards;
+}
+.hero-scroll span {
+  font-family: var(--font-ui);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.scroll-dot {
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50%       { transform: translateY(8px); opacity: 0.3; }
+}
+
+/* ── MAIN CONTENT ── */
+.main {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 32px 100px;
+}
+
+/* ── STAT CARDS ── */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 80px;
+}
+.stat {
+  background: rgba(12,9,4,0.95);
+  padding: 28px 20px;
+  text-align: center;
+  transition: background 0.3s;
+}
+.stat:hover { background: rgba(22,16,8,0.98); }
+.stat-icon {
+  font-size: 20px;
+  margin-bottom: 10px;
+  display: block;
+}
+.stat-label {
+  font-family: var(--font-ui);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  display: block;
+  margin-bottom: 6px;
+}
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--gold-light);
+  letter-spacing: 0.05em;
+  line-height: 1.4;
+}
+
+/* ── SECTION ── */
+.section { margin-bottom: 72px; }
+
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-ui);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+.section-tag::before {
+  content: '';
+  display: block;
+  width: 24px; height: 1px;
+  background: var(--gold);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 400;
+  color: var(--gold-pale);
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  margin-bottom: 28px;
+}
+
+.section-body p {
+  font-family: var(--font-body);
+  font-size: 19px;
+  line-height: 1.9;
+  color: var(--text-body);
+  margin-bottom: 1.3em;
+  font-weight: 300;
+}
+.section-body p:last-child { margin-bottom: 0; }
+
+/* ── QUOTE / FACT ── */
+.quote {
+  position: relative;
+  margin: 40px 0;
+  padding: 28px 32px 28px 40px;
+  border-left: 2px solid var(--gold);
+  background: linear-gradient(90deg, rgba(201,150,58,0.06) 0%, transparent 100%);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.quote::before {
+  content: '◆';
+  position: absolute;
+  left: -6px; top: 28px;
+  font-size: 10px;
+  color: var(--gold);
+}
+.quote p {
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-style: italic;
+  color: var(--gold-light);
+  line-height: 1.7;
+  margin: 0;
+}
+.quote cite {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 12px;
+  font-style: normal;
+}
+
+/* ── TIMELINE ── */
+.timeline {
+  position: relative;
+  padding-left: 28px;
+  margin: 40px 0;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 4px; top: 8px; bottom: 8px;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+}
+.tl-item {
+  position: relative;
+  margin-bottom: 32px;
+  opacity: 0;
+  transform: translateX(-12px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.tl-item.visible { opacity: 1; transform: translateX(0); }
+.tl-item::before {
+  content: '';
+  position: absolute;
+  left: -24px; top: 8px;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--bg-deep);
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 0 8px var(--gold-glow);
+}
+.tl-year {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+.tl-text {
+  font-family: var(--font-body);
+  font-size: 17px;
+  color: var(--text-body);
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+/* ── KHAN GRID ── */
+.khan-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 32px 0;
+}
+.khan-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px 22px;
+  background: rgba(14,10,5,0.8);
+  transition: border-color 0.3s, transform 0.35s cubic-bezier(0.34,1.4,0.64,1);
+  cursor: default;
+}
+.khan-card:hover {
+  border-color: var(--border-mid);
+  transform: translateY(-4px);
+}
+.khan-num {
+  font-family: var(--font-display);
+  font-size: 30px;
+  color: rgba(201,150,58,0.15);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.khan-name {
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--gold-light);
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+.khan-years {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+.khan-desc {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+/* ── DIVIDER ── */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 64px 0;
+}
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--border-mid));
+}
+.divider::after { background: linear-gradient(to left, transparent, var(--border-mid)); }
+.divider span {
+  font-size: 10px;
+  color: var(--gold-dark);
+  letter-spacing: 0.2em;
+}
+
+/* ── IMAGE ── */
+.img-wrap {
+  margin: 36px 0;
+  text-align: center;
+}
+.img-wrap img {
+  width: 72%;
+  max-width: 500px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 48px rgba(0,0,0,0.6), 0 0 40px rgba(201,150,58,0.08);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  display: block;
+  margin: 0 auto 10px;
+}
+.img-wrap img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 16px 60px rgba(0,0,0,0.7), 0 0 50px rgba(201,150,58,0.14);
+}
+.img-caption {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 10px;
+}
+
+/* ── BACK ── */
+.back-wrap { text-align: center; margin-top: 60px; }
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 28px;
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--gold);
+  border: 1px solid var(--border-mid);
+  border-radius: 999px;
+  background: transparent;
+  transition: all 0.3s ease;
+}
+.back:hover {
+  background: var(--gold);
+  color: var(--bg-deep);
+  box-shadow: 0 0 32px var(--gold-glow);
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .stats { grid-template-columns: 1fr; }
+  .khan-grid { grid-template-columns: 1fr; }
+  .main { padding: 0 20px 80px; }
+  .navbar { gap: 24px; padding: 0 20px; }
+  .img-wrap img { width: 90%; }
+}
+</style>
+</head>
+<body>
+
+<div class="starfield"></div>
+<div class="ambient"></div>
+
+<nav class="navbar">
+  <a href="#origins">Шығу тегі</a>
+  <span class="nav-ornament">◆</span>
+  <a href="#khans">Хандар</a>
+  <span class="nav-ornament">◆</span>
+  <a href="#culture">Мәдениет</a>
+  <span class="nav-ornament">◆</span>
+  <a href="#decline">Құлдырау</a>
+  <span class="nav-ornament">◆</span>
+  <a href="#legacy">Мұра</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-ornament">1465 — 1847</p>
+  <h1 class="hero-title">
+    Қазақ хандығы
+    <em>Kazakh Khanate</em>
+  </h1>
+  <div class="hero-line"></div>
+  <p class="hero-dates">Дала өркениетінің алтын беті</p>
+  <div class="hero-scroll">
+    <span>Төмен қарай</span>
+    <div class="scroll-dot"></div>
+  </div>
+</section>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- STAT CARDS -->
+  <div class="stats reveal">
+    <div class="stat">
+      <span class="stat-icon">📜</span>
+      <span class="stat-label">Құрылған жылы</span>
+      <span class="stat-value">1465–1466</span>
+    </div>
+    <div class="stat">
+      <span class="stat-icon">👑</span>
+      <span class="stat-label">Негізін қалаушылар</span>
+      <span class="stat-value">Керей хан &amp;<br>Жәнібек хан</span>
+    </div>
+    <div class="stat">
+      <span class="stat-icon">🌍</span>
+      <span class="stat-label">Ең үлкен аумағы</span>
+      <span class="stat-value">~3 млн км²</span>
+    </div>
+  </div>
+
+  <!-- SECTION: ORIGINS -->
+  <section class="section reveal" id="origins">
+    <p class="section-tag">I тарау</p>
+    <h2 class="section-title">Хандықтың шығу тегі</h2>
+    <div class="section-body">
+      <p>XV ғасырдың ортасында Дешті Қыпшақ даласы терең дағдарыс кезеңін бастан кешірді. Әбілқайыр ханның қатал билігіне наразы болған Керей мен Жәнібек сұлтандар тайпаларын бастап, Моғолстан жеріне қарай жол тартты.</p>
+      <p>Моғолстан ханы Есенбұға оларды жылы қарсы алып, Жетісу өңірінен жер берді. Дәл осы жерде, 1465–1466 жылдары шамасында, Қазақ хандығының іргетасы қаланды — осылайша дала тарихындағы жаңа кезең басталды.</p>
+    </div>
+
+    <div class="quote">
+      <p>«Қазақтар — еркіндіктің, ашық даланың перзенттері. Олар ешкімнің боданы болмайды.»</p>
+      <cite>— Тарихи дереккөздерден</cite>
+    </div>
+
+    <div class="img-wrap">
+      <img src="kereymenzhanibek.jpeg" alt="Керей мен Жәнібек">
+      <p class="img-caption">Керей хан мен Жәнібек хан — хандықтың негізін қалаушылар</p>
+    </div>
+  </section>
+
+  <div class="divider reveal"><span>◆</span></div>
+
+  <!-- SECTION: TIMELINE -->
+  <section class="section reveal" id="origins">
+    <p class="section-tag">II тарау</p>
+    <h2 class="section-title">Тарихи оқиғалар хронологиясы</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <p class="tl-year">1459–1460</p>
+        <p class="tl-text">Керей мен Жәнібек сұлтандардың Моғолстанға қоныс аударуы. Жаңа мемлекеттің алғашқы іргетасы.</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-year">1465–1466</p>
+        <p class="tl-text">Қазақ хандығының ресми түрде жариялануы. Керей хан — алғашқы хан.</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-year">1470</p>
+        <p class="tl-text">Әбілқайыр ханның қайтыс болуынан кейін Дешті Қыпшақтың едәуір бөлігі хандыққа қосылды.</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-year">1511–1521</p>
+        <p class="tl-text">Қасым ханның билік ету дәуірі. Халық саны миллионнан асты; хандық Еуропаға белгілі болды.</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-year">1538–1580</p>
+        <p class="tl-text">Хақназар ханның тұсында батыс пен солтүстік жерлер қайта бірігіп, хандық одан сайын нығайды.</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-year">1680–1720</p>
+        <p class="tl-text">Жоңғар шапқыншылықтары — «Ақтабан шұбырынды» деп аталған ауыр дәуір.</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-year">1726–1730</p>
+        <p class="tl-text">Абылай хан мен Бөгенбай батырдың жетекшілігімен жоңғарлар жеңілді. Ұлт жаңа рухпен оянды.</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-year">1822–1848</p>
+        <p class="tl-text">Ресей империясының «Сібір қырғыздары туралы жарғысы» хандықтың саяси аяқталуын бекітті.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider reveal"><span>◆</span></div>
+
+  <!-- SECTION: KHANS -->
+  <section class="section reveal" id="khans">
+    <p class="section-tag">III тарау</p>
+    <h2 class="section-title">Ұлы хандар</h2>
+    <div class="section-body">
+      <p>Хандықтың төрт ғасырлық тарихы бойы бірнеше ұлы тұлғалар мемлекеттің тағдырын анықтады. Олардың әрқайсысы өз дәуірінің мөрін хандықтың тарихына басты.</p>
+    </div>
+    <div class="khan-grid">
+      <div class="khan-card">
+        <div class="khan-num">I</div>
+        <p class="khan-name">Керей хан</p>
+        <p class="khan-years">1465 — 1474</p>
+        <p class="khan-desc">Хандықтың негізін қалаушы. Жаңа мемлекеттің ішкі тәртібін орнатып, аумағын кеңейтті.</p>
+      </div>
+      <div class="khan-card">
+        <div class="khan-num">II</div>
+        <p class="khan-name">Қасым хан</p>
+        <p class="khan-years">1511 — 1521</p>
+        <p class="khan-desc">«Алтын дәуір» ханы. «Қасым ханның қасқа жолы» заңдар жинағын жасады. Еуропаға белгілі болды.</p>
+      </div>
+      <div class="khan-card">
+        <div class="khan-num">III</div>
+        <p class="khan-name">Хақназар хан</p>
+        <p class="khan-years">1538 — 1580</p>
+        <p class="khan-desc">Бытыраңқы жерлерді қайта бірлестірді. Ноғай, Сібір хандықтарымен қарым-қатынасты реттеді.</p>
+      </div>
+      <div class="khan-card">
+        <div class="khan-num">IV</div>
+        <p class="khan-name">Абылай хан</p>
+        <p class="khan-years">1771 — 1781</p>
+        <p class="khan-desc">Ең ірі хандардың бірі. Жоңғарларды жеңіп, Қытай мен Ресеймен тепе-тең саясат ұстады.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider reveal"><span>◆</span></div>
+
+  <!-- SECTION: TERRITORY -->
+  <section class="section reveal">
+    <p class="section-tag">IV тарау</p>
+    <h2 class="section-title">Аумақ пен жер</h2>
+    <div class="section-body">
+      <p>Қазақ хандығының аумағы батыста Жайық (Орал) өзеніне дейін, шығыста Балқаш көліне дейін, оңтүстікте Сырдария бойындағы Сайрам, Ташкент сияқты қалаларға дейін жетіп, солтүстікте Батыс Сібір жазықтарын қамтыды.</p>
+      <p>Гүлденген кезеңінде хандықтың жалпы ауданы 3 миллион шаршы шақырымнан асты — бұл бүгінгі Қазақстанның аумағымен шамалас. Осы кең байтақ жерді үш жүз — Ұлы, Орта және Кіші жүздер — бөліп биледі.</p>
+    </div>
+    <div class="img-wrap">
+      <img src="karta.png" alt="Қазақ хандығы картасы">
+      <p class="img-caption">Қазақ хандығының аумағы</p>
+    </div>
+  </section>
+
+  <div class="divider reveal"><span>◆</span></div>
+
+  <!-- SECTION: CULTURE (NEW) -->
+  <section class="section reveal" id="culture">
+    <p class="section-tag">V тарау</p>
+    <h2 class="section-title">Мәдениет, өнер және дін</h2>
+    <div class="section-body">
+      <p>Қазақ хандығы тек саяси бірлестік қана емес, сонымен бірге бай мәдени кеңістік болды. Ауызша дәстүр — жырау өнері, дастан айту, айтыс — халықтың рухани өмірінің өзегін қалыптастырды. Жырауларды хандар мен батырлармен тең бағалады.</p>
+      <p>Ислам діні XV ғасырдан бастап хандық аумағына тереңдей ене бастады, бірақ қазақ халқы исламды дала дәстүрімен үйлестіре отырып, өзіндік синкретті мәдениет жасады. Мешіттер мен медреселер Сырдария бойындағы қалаларда шоғырланды.</p>
+      <p>Күміс зергерлік бұйымдар, киіз үй өнері, ою-өрнек — барлығы жоғары дамыған эстетикалық дәстүрдің куәсі. Қазақ ою-өрнегіндегі геометриялық пішіндер далалық танымның символдық тілі болды.</p>
+    </div>
+    <div class="quote">
+      <p>«Жырау — халықтың жады, болашақтың жаршысы. Ол хан сарайында да, шайқас алдында да сөз алды.»</p>
+      <cite>— Дала дәстүрінен</cite>
+    </div>
+  </section>
+
+  <div class="divider reveal"><span>◆</span></div>
+
+  <!-- SECTION: MILITARY (NEW) -->
+  <section class="section reveal">
+    <p class="section-tag">VI тарау</p>
+    <h2 class="section-title">Әскери өнер мен қорғаныс</h2>
+    <div class="section-body">
+      <p>Қазақ хандығының әскері негізінен жеңіл атты жасақтардан тұрды. Жауынгерлер балалықтан мінге үйренді; жылқымен бірге өсіп, жылқымен бірге соғысты. Бұл мобильді соғыс тактикасы — «жасырын шабуыл, жылдам шегіну» — жоңғар, өзбек, ноғай армияларына қарсы тиімді болды.</p>
+      <p>Бөгенбай батыр, Қабанбай батыр, Наурызбай батыр сияқты тарихи тұлғалар халық жырларында мәңгіге сақталды. Олар тек жауынгер емес, халықтың рухани тірегі болды.</p>
+    </div>
+    <div class="img-wrap">
+      <img src="asker.png" alt="Қазақ жауынгерлері">
+      <p class="img-caption">Қазақ жауынгерлері</p>
+    </div>
+  </section>
+
+  <div class="divider reveal"><span>◆</span></div>
+
+  <!-- SECTION: DECLINE (NEW) -->
+  <section class="section reveal" id="decline">
+    <p class="section-tag">VII тарау</p>
+    <h2 class="section-title">Құлдырау және Ресей империясы</h2>
+    <div class="section-body">
+      <p>XVIII ғасырдың басынан жоңғар шапқыншылықтары хандықты шегіндіріп, «Ақтабан шұбырынды, Алқакөл сұлама» деп аталған қайғылы жылдарға алып келді. Халық батысқа, оңтүстікке қарай босып, жерден айырылды.</p>
+      <p>Жоңғарлар жеңілгеннен кейін де хандықтың іші бірлікті сақтай алмады. Кіші жүз ханы Әбілқайыр 1731 жылы Ресей протекторатын қабылдады — бұл болашақ аннексияның алғашқы қадамы болды.</p>
+      <p>1822 жылы Ресей империясы «Сібір қырғыздары туралы жарғы» шығарып, Орта жүздің хандық биілігін жойды. 1824 жылы Кіші жүз де осындай тағдырға ұшырады. 1848 жылға қарай Қазақ хандығы ресми тарих парақшасына айналды.</p>
+    </div>
+  </section>
+
+  <div class="divider reveal"><span>◆</span></div>
+
+  <!-- SECTION: LEGACY (NEW) -->
+  <section class="section reveal" id="legacy">
+    <p class="section-tag">VIII тарау</p>
+    <h2 class="section-title">Мұра және тарихи маңызы</h2>
+    <div class="section-body">
+      <p>Қазақ хандығының ең ұлы мұрасы — қазақ халқының өзі. Осы хандық шеңберінде ұлт өзінің тілін, мәдениетін, дәстүрін, ата жерін танып біліп, бірыңғай этникалық бірлік ретінде қалыптасты.</p>
+      <p>1991 жылы тәуелсіздік алған Қазақстан Республикасы өзін Қазақ хандығының тікелей мирасқоры санайды. 2015 жылы хандықтың 550 жылдығы мемлекеттік деңгейде атап өтілді.</p>
+      <p>Бүгінгі күні Астананың сәулеті, ұлттық валютадағы символдар, ресми мерекелер — бәрі де сол ұлы дала мемлекетінің рухын тірілтуге бағытталған. Қазақ хандығы — тек өткен тарих емес, қазіргі ұлттың тірі жадысы.</p>
+    </div>
+    <div class="quote">
+      <p>«Тарихын білмеген халықтың болашағы жоқ.»</p>
+      <cite>— Қазақ мақалы</cite>
+    </div>
+  </section>
+
+  <div class="back-wrap reveal">
+    <a href="historylz.html" class="back">⬅ &nbsp; Артқа</a>
+  </div>
+
+</main>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 60);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal, .tl-item').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

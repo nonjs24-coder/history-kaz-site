@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Қазақ хандығының хандары</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --gold:        #D4A843;
+  --gold-light:  #F0C96A;
+  --gold-dark:   #9A7325;
+  --gold-glow:   rgba(212,168,67,0.22);
+  --bg-deep:     #0C0A07;
+  --bg-card:     rgba(14,10,6,0.94);
+  --bg-khan:     rgba(20,15,7,0.85);
+  --text-main:   #EDE0C4;
+  --text-muted:  #9A8E78;
+  --border:      rgba(212,168,67,0.18);
+  --border-bold: rgba(212,168,67,0.45);
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-body:    'EB Garamond', Georgia, serif;
+  --radius:      10px;
+  --radius-lg:   18px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--text-main);
+  background-color: var(--bg-deep);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(212,168,67,0.07) 0%, transparent 65%),
+    url("backgraund.jpeg");
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed; inset: 0;
+  background: rgba(6,4,2,0.86);
+  backdrop-filter: blur(3px);
+  z-index: -1;
+}
+
+body::after {
+  content: "";
+  position: fixed; inset: 0;
+  background-image: repeating-linear-gradient(
+    45deg, transparent, transparent 70px,
+    rgba(212,168,67,0.018) 70px, rgba(212,168,67,0.018) 71px
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ── NAVBAR ── */
+.navbar {
+  position: fixed; top: 0; width: 100%;
+  z-index: 100;
+  background: rgba(6,4,2,0.92);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+  display: flex; align-items: center; justify-content: center;
+  gap: 40px; height: 60px;
+  backdrop-filter: blur(12px);
+}
+
+.navbar a {
+  font-family: var(--font-display);
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--text-muted); text-decoration: none;
+  transition: color 0.25s; position: relative;
+}
+
+.navbar a::after {
+  content: ''; position: absolute;
+  bottom: -4px; left: 0; width: 0; height: 1px;
+  background: var(--gold); transition: width 0.3s;
+}
+.navbar a:hover { color: var(--gold-light); }
+.navbar a:hover::after { width: 100%; }
+
+/* ── CONTAINER ── */
+.container {
+  width: min(960px, 92%);
+  margin: 100px auto 60px;
+  padding: 54px 56px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 0 80px rgba(0,0,0,0.7), 0 0 140px var(--gold-glow), inset 0 1px 0 rgba(212,168,67,0.07);
+  animation: fadeUp 0.9s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── TITLE ── */
+.title-wrap { text-align: center; margin-bottom: 48px; }
+
+.title-badge {
+  display: inline-block;
+  font-family: var(--font-display); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold-dark); border: 1px solid rgba(212,168,67,0.3);
+  border-radius: 99px; padding: 5px 18px; margin-bottom: 18px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 4.5vw, 48px); font-weight: 700;
+  letter-spacing: 0.05em; line-height: 1.15;
+  background: linear-gradient(160deg, #F5E07A 0%, #D4A843 35%, #F0C96A 60%, #9A7325 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  filter: drop-shadow(0 0 20px rgba(212,168,67,0.35));
+}
+
+.ornament {
+  display: flex; align-items: center; gap: 14px;
+  justify-content: center; margin: 18px auto 0; width: 220px;
+}
+.ornament-line {
+  flex: 1; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212,168,67,0.5));
+}
+.ornament-line:last-child { background: linear-gradient(90deg, rgba(212,168,67,0.5), transparent); }
+.ornament-dot { width: 5px; height: 5px; background: var(--gold); transform: rotate(45deg); flex-shrink: 0; }
+
+/* ── FILTER TABS ── */
+.filter-wrap {
+  display: flex; justify-content: center; gap: 10px;
+  flex-wrap: wrap; margin-bottom: 40px;
+}
+
+.filter-btn {
+  font-family: var(--font-display); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 7px 18px; border-radius: 99px;
+  border: 1px solid var(--border);
+  background: transparent; color: var(--text-muted);
+  cursor: pointer; transition: all 0.25s;
+}
+
+.filter-btn:hover, .filter-btn.active {
+  background: rgba(212,168,67,0.1);
+  border-color: var(--border-bold);
+  color: var(--gold-light);
+}
+
+/* ── SEARCH ── */
+.search-wrap {
+  display: flex; justify-content: center; margin-bottom: 36px;
+}
+
+.search-input {
+  width: min(400px, 100%);
+  background: rgba(20,15,7,0.7);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-family: var(--font-body); font-size: 16px;
+  color: var(--text-main);
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.search-input::placeholder { color: var(--text-muted); }
+.search-input:focus {
+  border-color: var(--border-bold);
+  box-shadow: 0 0 20px var(--gold-glow);
+}
+
+/* ── KHAN GRID ── */
+.khan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+/* ── KHAN CARD ── */
+.khan-card {
+  background: var(--bg-khan);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 22px;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.34,1.4,0.64,1), border-color 0.3s, box-shadow 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.khan-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold-dark), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.khan-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--border-bold);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.55), 0 0 28px var(--gold-glow);
+}
+
+.khan-card:hover::before { opacity: 1; }
+
+.khan-number {
+  font-family: var(--font-display);
+  font-size: 11px; font-weight: 700;
+  color: var(--gold-dark);
+  letter-spacing: 0.1em;
+  margin-bottom: 10px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+.khan-number::after {
+  content: '';
+  flex: 1; height: 1px;
+  background: var(--border);
+}
+
+.khan-name {
+  font-family: var(--font-display);
+  font-size: 16px; font-weight: 600;
+  color: var(--gold-light);
+  letter-spacing: 0.03em;
+  margin-bottom: 4px; line-height: 1.3;
+}
+
+.khan-years {
+  font-family: var(--font-display);
+  font-size: 11px;
+  color: var(--gold-dark);
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+}
+
+.khan-desc {
+  font-size: 15px; color: #A89880; line-height: 1.6;
+}
+
+.khan-badge {
+  display: inline-block;
+  margin-top: 12px;
+  font-family: var(--font-display); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 3px 10px; border-radius: 99px;
+  background: rgba(212,168,67,0.08);
+  border: 1px solid rgba(212,168,67,0.2);
+  color: var(--gold-dark);
+}
+
+.khan-badge.red {
+  background: rgba(139,26,26,0.1);
+  border-color: rgba(139,26,26,0.3);
+  color: #C0706A;
+}
+
+/* жуз цвета */
+.juz-uly  { border-left: 3px solid #D4A843; }
+.juz-orta { border-left: 3px solid #7A9E6A; }
+.juz-kishi{ border-left: 3px solid #7A8EAE; }
+
+/* ── STATS BAR ── */
+.stats-bar {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 14px; margin-bottom: 36px;
+}
+
+.stat {
+  text-align: center; padding: 18px 12px;
+  background: rgba(212,168,67,0.04);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  transition: border-color 0.3s;
+}
+.stat:hover { border-color: var(--border-bold); }
+.stat-num {
+  font-family: var(--font-display); font-size: 26px; font-weight: 700;
+  color: var(--gold-light); display: block; line-height: 1.2;
+}
+.stat-label { font-size: 13px; color: var(--text-muted); margin-top: 5px; display: block; }
+
+/* ── DIVIDER ── */
+.divider {
+  display: flex; align-items: center; gap: 12px; margin: 36px 0;
+}
+.divider-line { flex: 1; height: 1px; background: var(--border); }
+.divider-icon { font-size: 13px; color: var(--gold-dark); letter-spacing: 4px; }
+
+/* ── BACK ── */
+.back {
+  display: flex; align-items: center; justify-content: center;
+  gap: 8px; margin: 50px auto 0; width: 210px; padding: 13px 24px;
+  font-family: var(--font-display); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  text-decoration: none; color: var(--gold);
+  border: 1px solid var(--border-bold); border-radius: 999px;
+  background: transparent;
+  transition: background 0.25s, color 0.25s, box-shadow 0.25s, transform 0.2s;
+}
+.back:hover { background: var(--gold); color: #0C0A07; box-shadow: 0 0 30px var(--gold-glow); transform: translateY(-2px); }
+
+/* ── REVEAL ── */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+.no-results {
+  text-align: center; padding: 60px 20px;
+  font-family: var(--font-display); font-size: 14px;
+  color: var(--text-muted); letter-spacing: 0.08em;
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .container { padding: 30px 20px; }
+  .khan-grid { grid-template-columns: 1fr; }
+  .stats-bar { grid-template-columns: 1fr 1fr; }
+  .stats-bar .stat:last-child { grid-column: 1/-1; }
+  .navbar { gap: 18px; padding: 0 14px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <a href="historylz.html">Басты бет</a>
+  <a href="kazakhHandydgy.html">Хандық</a>
+  <a href="sogystar.html">Соғыстар</a>
+</nav>
+
+<div class="container">
+
+  <div class="title-wrap reveal">
+    <div class="title-badge">✦ 1465 — 1847 ✦</div>
+    <h1 class="title">Қазақ хандығының хандары</h1>
+    <div class="ornament">
+      <span class="ornament-line"></span>
+      <span class="ornament-dot"></span>
+      <span class="ornament-dot" style="width:3px;height:3px;opacity:0.5"></span>
+      <span class="ornament-dot"></span>
+      <span class="ornament-line"></span>
+    </div>
+  </div>
+
+  <div class="stats-bar reveal">
+    <div class="stat">
+      <span class="stat-num">20+</span>
+      <span class="stat-label">Хандар саны</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">382</span>
+      <span class="stat-label">Жыл тарихы</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">3</span>
+      <span class="stat-label">Жүз</span>
+    </div>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="search-wrap reveal">
+    <input class="search-input" type="text" id="searchInput" placeholder="🔍 Хан атын іздеу...">
+  </div>
+
+  <!-- FILTER -->
+  <div class="filter-wrap reveal">
+    <button class="filter-btn active" data-filter="all">Барлығы</button>
+    <button class="filter-btn" data-filter="негізші">Негізгі хандар</button>
+    <button class="filter-btn" data-filter="алтын">Алтын дәуір</button>
+    <button class="filter-btn" data-filter="соғыс">Соғысқор хандар</button>
+  </div>
+
+  <div class="divider reveal">
+    <span class="divider-line"></span>
+    <span class="divider-icon">✦ ✦ ✦</span>
+    <span class="divider-line"></span>
+  </div>
+
+  <!-- KHAN GRID -->
+  <div class="khan-grid" id="khanGrid">
+
+    <div class="khan-card juz-uly reveal" data-tags="негізші">
+      <div class="khan-number">01</div>
+      <div class="khan-name">Керей хан</div>
+      <div class="khan-years">1465 — 1473</div>
+      <div class="khan-desc">Қазақ хандығының бірінші ханы. Жәнібекпен бірге хандықтың іргесін қалады. Жетісуда тұңғыш қазақ мемлекетін орнықтырды.</div>
+      <span class="khan-badge">Хандықтың негізін қалаушы</span>
+    </div>
+
+    <div class="khan-card juz-uly reveal" data-tags="негізші">
+      <div class="khan-number">02</div>
+      <div class="khan-name">Жәнібек хан</div>
+      <div class="khan-years">1473 — 1480</div>
+      <div class="khan-desc">Керей ханмен бірге хандық құрды. Ел ішінің тұрақтылығын қамтамасыз етіп, дипломатиялық байланыстар орнатты.</div>
+      <span class="khan-badge">Хандықтың негізін қалаушы</span>
+    </div>
+
+    <div class="khan-card juz-orta reveal" data-tags="негізші">
+      <div class="khan-number">03</div>
+      <div class="khan-name">Мұрындық хан</div>
+      <div class="khan-years">1480 — 1511</div>
+      <div class="khan-desc">Хандықты нығайтып, оңтүстік қалалар үшін Шайбани ханға қарсы соғысты. Ұзақ билік жүргізіп, мемлекетті кеңейтті.</div>
+      <span class="khan-badge">Ұзақ билік</span>
+    </div>
+
+    <div class="khan-card juz-uly reveal" data-tags="алтын негізші">
+      <div class="khan-number">04</div>
+      <div class="khan-name">Қасым хан</div>
+      <div class="khan-years">1511 — 1523</div>
+      <div class="khan-desc">«Алтын дәуір» ханы. Аумақты Жайық өзеніне дейін кеңейтті. «Қасым ханның қасқа жолы» заңын жасады. Халық саны 1 млн-нан асты.</div>
+      <span class="khan-badge">Алтын дәуір</span>
+    </div>
+
+    <div class="khan-card juz-orta reveal" data-tags="">
+      <div class="khan-number">05</div>
+      <div class="khan-name">Мамаш хан</div>
+      <div class="khan-years">1523 — 1526</div>
+      <div class="khan-desc">Қасым ханның ұлы. Қысқа мерзімді билік жүргізді. Ойраттармен шайқасты.</div>
+      <span class="khan-badge red">Қысқа билік</span>
+    </div>
+
+    <div class="khan-card juz-orta reveal" data-tags="соғыс">
+      <div class="khan-number">06</div>
+      <div class="khan-name">Тахир хан</div>
+      <div class="khan-years">1526 — 1538</div>
+      <div class="khan-desc">Жоңғарлармен белсенді күресті. Жетісуда Жатан бекінісін салдырды. Хандықтың шығыс шекарасын қорғады.</div>
+      <span class="khan-badge">Шекара қорғаушы</span>
+    </div>
+
+    <div class="khan-card juz-uly reveal" data-tags="соғыс">
+      <div class="khan-number">07</div>
+      <div class="khan-name">Буйдаш хан</div>
+      <div class="khan-years">1538 — 1580</div>
+      <div class="khan-desc">Ұзақ билік кезеңі. Сырдария бойындағы қалалар үшін Шайбани мемлекетімен күресті.</div>
+      <span class="khan-badge">Ұзақ билік</span>
+    </div>
+
+    <div class="khan-card juz-orta reveal" data-tags="алтын соғыс">
+      <div class="khan-number">08</div>
+      <div class="khan-name">Ақназар хан</div>
+      <div class="khan-years">1538 — 1580</div>
+      <div class="khan-desc">Ойраттарға қарсы ірі жеңістер қазанды. Хандықтың аумағын кеңейтіп, Ноғай ордасымен қарым-қатынас орнатты.</div>
+      <span class="khan-badge">Жеңімпаз хан</span>
+    </div>
+
+    <div class="khan-card juz-uly reveal" data-tags="соғыс">
+      <div class="khan-number">09</div>
+      <div class="khan-name">Шығай хан</div>
+      <div class="khan-years">1580 — 1582</div>
+      <div class="khan-desc">Тәуекел ханның әкесі. Қысқа мерзімді билік. Өзбек хандығымен одақтасып соғысты.</div>
+      <span class="khan-badge red">Қысқа билік</span>
+    </div>
+
+    <div class="khan-card juz-orta reveal" data-tags="соғыс алтын">
+      <div class="khan-number">10</div>
+      <div class="khan-name">Тәуекел хан</div>
+      <div class="khan-years">1582 — 1598</div>
+      <div class="khan-desc">Орта Азиядағы Бұхара хандығына қарсы ірі жорықтар жасады. Ташкент пен Самарқандты уақытша басып алды. Ресеймен дипломатиялық байланыс орнатты.</div>
+      <span class="khan-badge">Жауынгер дипломат</span>
+    </div>
+
+    <div class="khan-card juz-uly reveal" data-tags="алтын">
+      <div class="khan-number">11</div>
+      <div class="khan-name">Есім хан</div>
+      <div class="khan-years">1598 — 1628</div>
+      <div class="khan-desc">«Есім ханның ескі жолы» заңын жасады. Қатаған Қаһар тайпасын жеңіп, ішкі бірлікті нығайтты. Билер мен батырлардың рөлін арттырды.</div>
+      <span class="khan-badge">Заңгер хан</span>
+    </div>
+
+    <div class="khan-card juz-orta reveal" data-tags="соғыс">
+      <div class="khan-number">12</div>
+      <div class="khan-name">Жәңгір хан</div>
+      <div class="khan-years">1628 — 1652</div>
+      <div class="khan-desc">Жоңғарлардың алғашқы ірі шапқыншылығын тойтарды. Орбұлақ шайқасында (1643) аз күшпен жоңғарларды жеңді — тарихтағы ең батыл ерлік.</div>
+      <span class="khan-badge">Орбұлақ батыры</span>
+    </div>
+
+    <div class="khan-card juz-uly reveal" data-tags="соғыс">
+      <div class="khan-number">13</div>
+      <div class="khan-name">Батыр хан</div>
+      <div class="khan-years">1652 — 1680</div>
+      <div class="khan-desc">Жоңғар шапқыншылығы күшейген кезеңде билік етті. Үш жүздің бірігіп қорғануын ұйымдастырды.</div>
+      <span class="khan-badge red">Қиын кезең</span>
+    </div>
+
+    <div class="khan-card juz-orta reveal" data-tags="алтын соғыс негізші">
+      <div class="khan-number">14</div>
+      <div class="khan-name">Тәуке хан</div>
+      <div class="khan-years">1680 — 1715</div>
+      <div class="khan-desc">Үш жүзді біріктірген ұлы хан. Билер кеңесін (Төле, Қазыбек, Әйтеке) шақырды. «Жеті жарғы» заңын жасады. Жоңғарға қарсы бірлескен күресті ұйымдастырды.</div>
+      <span class="khan-badge">Үш жүз бірлігі</span>
+    </div>
+
+    <div class="khan-card juz-uly reveal" data-tags="соғыс">
+      <div class="khan-number">15</div>
+      <div class="khan-name">Қайып хан</div>
+      <div class="khan-years">1715 — 1718</div>
+      <div class="khan-desc">«Ақтабан шұбырынды» алдындағы ауыр кезеңде билік етті. Жоңғарлардың күшеюіне қарсы тұруға тырысты.</div>
+      <span class="khan-badge red">Ауыр кезең</span>
+    </div>
+
+    <div class="khan-card juz-orta reveal" data-tags="соғыс">
+      <div class="khan-number">16</div>
+      <div class="khan-name">Әбілқайыр хан</div>
+      <div class="khan-years">1718 — 1748</div>
+      <div class="khan-desc">Аңырақай шайқасында (1729) бас қолбасшылардың бірі. Кіші жүзді Ресей протекторатына кіргізді (1731). Жоңғарға қарсы күрестің белсенді ұйымдастырушысы.</div>
+      <span class="khan-badge">Аңырақай жеңімпазы</span>
+    </div>
+
+    <div class="khan-card juz-uly reveal" data-tags="соғыс алтын">
+      <div class="khan-number">17</div>
+      <div class="khan-name">Абылай хан</div>
+      <div class="khan-years">1771 — 1781</div>
+      <div class="khan-desc">Қазақтың ең ұлы ханы. Үш жүздің ханы атанды. Жоңғарларды, Қытайды, Ресейді теңестіре дипломатия жүргізді. Қазақ жерін сақтап қалды.</div>
+      <span class="khan-badge">Ұлы дипломат-қолбасшы</span>
+    </div>
+
+    <div class="khan-card juz-orta reveal" data-tags="">
+      <div class="khan-number">18</div>
+      <div class="khan-name">Уәли хан</div>
+      <div class="khan-years">1781 — 1819</div>
+      <div class="khan-desc">Абылай ханның ұлы. Орта жүздің соңғы ханы. Ресей мен Қытай арасында балансты саясат жүргізді.</div>
+      <span class="khan-badge">Соңғы хандардың бірі</span>
+    </div>
+
+    <div class="khan-card juz-kishi reveal" data-tags="">
+      <div class="khan-number">19</div>
+      <div class="khan-name">Арынғазы хан</div>
+      <div class="khan-years">1816 — 1821</div>
+      <div class="khan-desc">Кіші жүздің ханы. Ресей билігіне қарсылық білдірді. Халықтың сенімін жоғалтпауға тырысты.</div>
+      <span class="khan-badge red">Отаршылыққа қарсы</span>
+    </div>
+
+    <div class="khan-card juz-orta reveal" data-tags="соғыс">
+      <div class="khan-number">20</div>
+      <div class="khan-name">Кенесары хан</div>
+      <div class="khan-years">1841 — 1847</div>
+      <div class="khan-desc">Қазақ хандығының соңғы ханы. Ресей отаршылығына қарсы 1837–1847 жылдары ұлт-азаттық көтерілісті бастады. Қырғыз манаптарымен шайқаста қаза тапты.</div>
+      <span class="khan-badge red">Соңғы хан · Ұлт қаһарманы</span>
+    </div>
+
+  </div>
+
+  <div id="noResults" class="no-results">
+    ❌ Хан табылмады — басқа атпен іздеп көріңіз
+  </div>
+
+  <div class="divider" style="margin-top:44px;">
+    <span class="divider-line"></span>
+    <span class="divider-icon">✦ ✦ ✦</span>
+    <span class="divider-line"></span>
+  </div>
+
+  <a href="historylz.html" class="back">⬅ Артқа қайту</a>
+
+</div>
+
+<script>
+/* reveal on scroll */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 60);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* filter */
+const filterBtns = document.querySelectorAll('.filter-btn');
+const cards = document.querySelectorAll('.khan-card');
+const noResults = document.getElementById('noResults');
+let currentFilter = 'all';
+let currentSearch = '';
+
+function applyFilters() {
+  let visible = 0;
+  cards.forEach(card => {
+    const tags = card.dataset.tags || '';
+    const name = card.querySelector('.khan-name').textContent.toLowerCase();
+    const years = card.querySelector('.khan-years').textContent.toLowerCase();
+    const matchFilter = currentFilter === 'all' || tags.includes(currentFilter);
+    const matchSearch = currentSearch === '' || name.includes(currentSearch) || years.includes(currentSearch);
+    if (matchFilter && matchSearch) {
+      card.style.display = '';
+      visible++;
+    } else {
+      card.style.display = 'none';
+    }
+  });
+  noResults.style.display = visible === 0 ? 'block' : 'none';
+}
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    applyFilters();
+  });
+});
+
+document.getElementById('searchInput').addEventListener('input', e => {
+  currentSearch = e.target.value.toLowerCase().trim();
+  applyFilters();
+});
+</script>
+
+</body>
+</html>

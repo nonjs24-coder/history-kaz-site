@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Соғыстар</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --gold:        #D4A843;
+  --gold-light:  #F0C96A;
+  --gold-dark:   #9A7325;
+  --gold-glow:   rgba(212,168,67,0.22);
+  --red:         #8B1A1A;
+  --red-glow:    rgba(139,26,26,0.3);
+  --bg-deep:     #0C0A07;
+  --bg-card:     rgba(14,10,6,0.94);
+  --text-main:   #EDE0C4;
+  --text-muted:  #9A8E78;
+  --border:      rgba(212,168,67,0.18);
+  --border-bold: rgba(212,168,67,0.45);
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-body:    'EB Garamond', Georgia, serif;
+  --radius:      10px;
+  --radius-lg:   18px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.85;
+  color: var(--text-main);
+  background-color: var(--bg-deep);
+  background-image:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(139,26,26,0.12) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(212,168,67,0.06) 0%, transparent 70%),
+    url("brown.jpeg");
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(6,4,2,0.86);
+  backdrop-filter: blur(3px);
+  z-index: -1;
+}
+
+/* ── декоративный узор в фоне ── */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 60px,
+      rgba(212,168,67,0.018) 60px,
+      rgba(212,168,67,0.018) 61px
+    );
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ── NAVBAR ── */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(6,4,2,0.92);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  height: 60px;
+  backdrop-filter: blur(12px);
+}
+
+.navbar a {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.25s;
+  position: relative;
+}
+
+.navbar a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.3s;
+}
+
+.navbar a:hover { color: var(--gold-light); }
+.navbar a:hover::after { width: 100%; }
+
+/* ── CONTAINER ── */
+.container {
+  width: min(880px, 90%);
+  margin: 100px auto 60px;
+  padding: 54px 56px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 0 80px rgba(0,0,0,0.7),
+    0 0 140px var(--gold-glow),
+    inset 0 1px 0 rgba(212,168,67,0.07);
+  animation: fadeUp 0.9s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── TITLE ── */
+.title-wrap {
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+.title-badge {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  border: 1px solid rgba(212,168,67,0.3);
+  border-radius: 99px;
+  padding: 5px 18px;
+  margin-bottom: 18px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 4.5vw, 46px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  background: linear-gradient(160deg, #F5E07A 0%, #D4A843 35%, #F0C96A 60%, #9A7325 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 20px rgba(212,168,67,0.35));
+}
+
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-content: center;
+  margin: 18px 0 0;
+}
+
+.ornament-line {
+  flex: 1;
+  max-width: 80px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212,168,67,0.5));
+}
+
+.ornament-line:last-child {
+  background: linear-gradient(90deg, rgba(212,168,67,0.5), transparent);
+}
+
+.ornament-diamond {
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* ── TEXT ── */
+.text {
+  font-size: 18px;
+  line-height: 1.88;
+  color: #BFB09A;
+}
+
+.text p {
+  margin-bottom: 1.5em;
+}
+
+/* ── FACT BLOCK ── */
+.fact {
+  position: relative;
+  background: rgba(139,26,26,0.08);
+  border: 1px solid rgba(212,168,67,0.15);
+  border-left: 3px solid var(--red);
+  border-radius: var(--radius);
+  padding: 18px 22px 18px 28px;
+  margin: 32px 0;
+  color: #E8C8A0;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.65;
+}
+
+.fact::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  right: 0; bottom: 0;
+  background: radial-gradient(ellipse at left center, rgba(139,26,26,0.12), transparent 70%);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* ── SECTION DIVIDER ── */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 44px 0;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.divider-icon {
+  font-size: 14px;
+  color: var(--gold-dark);
+  letter-spacing: 4px;
+}
+
+/* ── IMAGES ── */
+.text img {
+  width: 72%;
+  max-width: 540px;
+  display: block;
+  margin: 34px auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow:
+    0 8px 48px rgba(0,0,0,0.65),
+    0 0 0 1px rgba(0,0,0,0.3),
+    0 0 30px rgba(139,26,26,0.12);
+  transition: transform 0.4s cubic-bezier(0.22,1,0.36,1), box-shadow 0.4s;
+}
+
+.text img:hover {
+  transform: scale(1.018);
+  box-shadow:
+    0 14px 56px rgba(0,0,0,0.7),
+    0 0 40px var(--gold-glow);
+}
+
+/* ── CAPTION под картинкой ── */
+.img-caption {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: -22px;
+  margin-bottom: 32px;
+}
+
+/* ── BACK BUTTON ── */
+.back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 52px auto 0;
+  width: 200px;
+  padding: 13px 24px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--gold);
+  border: 1px solid var(--border-bold);
+  border-radius: 999px;
+  background: transparent;
+  transition: background 0.25s, color 0.25s, box-shadow 0.25s, transform 0.2s;
+}
+
+.back:hover {
+  background: var(--gold);
+  color: #0C0A07;
+  box-shadow: 0 0 30px var(--gold-glow);
+  transform: translateY(-2px);
+}
+
+.back:active { transform: translateY(0); }
+
+/* ── SCROLL REVEAL ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  .container { padding: 30px 22px; }
+  .title { font-size: 24px; }
+  .text img { width: 90%; }
+  .navbar { gap: 20px; padding: 0 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <a href="historylz.html">Басты бет</a>
+  <a href="kazakhHandydgy.html">Тарих</a>
+  <a href="khan.html">Хандар</a>
+</nav>
+
+<div class="container">
+
+  <div class="title-wrap">
+    <div class="title-badge">⚔ Тарих · История</div>
+    <h1 class="title">Қазақстан тарихындағы соғыстар</h1>
+    <div class="ornament">
+      <span class="ornament-line"></span>
+      <span class="ornament-diamond"></span>
+      <span class="ornament-diamond" style="opacity:0.5;width:4px;height:4px;"></span>
+      <span class="ornament-diamond"></span>
+      <span class="ornament-line"></span>
+    </div>
+  </div>
+
+  <div class="text">
+
+    <p class="reveal">
+      Қазақстан тарихында соғыстар маңызды орын алады. Қазақ халқы ғасырлар бойы өз жерін, тәуелсіздігін және ұлттық бірлігін қорғау үшін көптеген шайқастарға қатысты. Бұл соғыстар тек әскери қақтығыстар ғана емес, сонымен қатар халықтың рухани және саяси дамуына үлкен әсер етті.
+    </p>
+
+    <div class="fact reveal">
+      ⚔️ Негізгі соғыстар: Жоңғар шапқыншылығы, қазақ-жоңғар соғыстары, ұлт-азаттық көтерілістер.
+    </div>
+
+    <p class="reveal">
+      Жоңғар шапқыншылығы, жоңғар-қазақ соғыстары (Қазақ-Жоңғар соғысы деп те аталады) – Қазақ хандығы құрылған кезден бастап, 18 ғасырдың 50-жылдарына дейін оның аумағына ойраттардың бірде өршелене, бірде беті қайта жасаған шапқыншылықтары. Қазақ халқы ойраттарды алғашқыда қалмақтар, кейін жоңғарлар деп атаған.
+    </p>
+
+    <p class="reveal">
+      15 ғасырдың 50-жылдары ойраттардың қалмақ тайпасының билеушісі Үз-Темір тайшы өздерімен іргелес жатқан қазақ даласына шабуыл ұйымдастырады. Дешті Қыпшаққа баса-көктеп кіріп, Ақ Орданы ойрандады. Сыр бойына жетіп, қазақ ұлыстарын оңтүстік-шығысқа қарай ығыстырып, Түркістанды, Ташкентті басып алды.
+    </p>
+
+    <p class="reveal">
+      16 ғасырдың екінші жартысында Ақназар хан тұсында қазақ әскері ойраттарға қарсы тойтарыс беріп, үлкен жеңістерге қол жеткізді. Тәуекел хан билік еткен тұста да қазақ жасақтары жау әскеріне қарсы күйрете соққы берген.
+    </p>
+
+    <img src="zhongar.jpeg" alt="Жоңғар шапқыншылығы" class="reveal">
+    <p class="img-caption reveal">Жоңғар шапқыншылығы</p>
+
+    <div class="divider reveal">
+      <span class="divider-line"></span>
+      <span class="divider-icon">✦ ✦ ✦</span>
+      <span class="divider-line"></span>
+    </div>
+
+    <p class="reveal">
+      Аңырақай шайқасы (1729 жылы, кей деректерде 1730 жыл) — біріккен қазақ қолының жоңғар басқыншылығына қарсы жүз жылдық азаттық соғысында бетбұрыс жасаған ең ірі жеңісі. Саяси және әскери бірлікке қол жеткізген үш жүз жасақтары 1728 жылы бастап, Балқаш пен Шу бойына қарай жылжып, ұрысқа әзірлене бастады.
+    </p>
+
+    <p class="reveal">
+      Үш жүз жасақтары шешуші шайқас алдында Хантауында жиналды. Шайқас солтүстігі Балқаш, оңтүстігі Отар даласы, батысы Шу, шығысы Күртіге дейінгі аралықтағы жерлерде өтті. Бұл шайқаста (40–45 күн) қазақтар ірі жеңіске жеткен.
+    </p>
+
+    <p class="reveal">
+      Ұрысқа бас қолбасшылар Қабанбай батыр, Бөгенбай батырлар сайланды. Орта шепті Бекжан батыр басқарды. Ұлы жүз қолын Жолбарыс хан мен Төле би, Орта жүз қолын Қаракерей Қабанбай, Кіші жүзді Тама Есет батырлар басқарып, үлкен ерлік көрсетті.
+    </p>
+
+    <img src="anyraqai.jpg" alt="Аңырақай шайқасы" class="reveal">
+    <p class="img-caption reveal">Аңырақай шайқасы · 1729</p>
+
+    <div class="divider reveal">
+      <span class="divider-line"></span>
+      <span class="divider-icon">✦ ✦ ✦</span>
+      <span class="divider-line"></span>
+    </div>
+
+    <p class="reveal">
+      XIX ғасырдың 20–30 жылдарында отаршыл үкімет билігі мен қазақ халқының арасындағы қарым-қатынас елеулі түрде шиеленісе түсті. Кіші жүз бен Орта жүздегі хан билігінің жойылуы сұлтандардың, билердің және батырлардың едәуір бөлігінің наразылығын туғызды. Патша үкіметі қазақ халқының ежелден келе жатқан дәстүрлі жерлерін әскери бекіністер салу үшін жаппай тартып ала бастады.
+    </p>
+
+    <div class="fact reveal">
+      📜 Кенесары көтерілісі (1837–1847) — қазақ халқының тәуелсіздік үшін күресінің соңғы ірі кезеңдерінің бірі.
+    </div>
+
+    <p class="reveal">
+      Ұлы Отан соғысы 1941 жылы 22 маусымда басталды, 1945 жылы 9 мамырда аяқталды. Қақтығыс Орталық Еуропа, Шығыс Еуропа, Солтүстік-Шығыс Еуропа және Оңтүстік-Шығыс Еуропада орын алған. Ұлы Отан Соғысы — Екінші Дүниежүзілік Соғысының шешуші майданы болып, нәтижесінде Нацистік Германияның құлауының басты себебі болған.
+    </p>
+
+    <p class="reveal">
+      «Ұлы Отан соғысы» ұғымы 1941 жылы 3-ші шілдеде Сталиннің радио арқылы сөйлеген сөзінен кейін пайда болды. Елдердің көбісінде бұл қақтығысты «Екінші Дүниежүзілік соғыстың шығыс майданы» деп атайды.
+    </p>
+
+    <img src="whar1991.jpeg" alt="Ұлы Отан соғысы" class="reveal">
+    <p class="img-caption reveal">Ұлы Отан соғысы · 1941–1945</p>
+
+    <div class="divider reveal">
+      <span class="divider-line"></span>
+      <span class="divider-icon">✦ ✦ ✦</span>
+      <span class="divider-line"></span>
+    </div>
+
+    <p class="reveal">
+      Қазақстан тарихындағы соғыстар халықтың бірлігін нығайтып, ұлттық сананың қалыптасуына ықпал етті. Бұл оқиғалар бүгінгі тәуелсіз Қазақстанның қалыптасуына негіз болды.
+    </p>
+
+  </div>
+
+  <a href="historylz.html" class="back">⬅ Артқа</a>
+
+</div>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 70);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
